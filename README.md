@@ -1,35 +1,29 @@
 # saman-jinadasa
 
-Personal website for Jayanath Saman Jinadasa. Plain HTML, CSS and JavaScript: no build step and no server.
+Website for Jayanath Saman Jinadasa, mechanical engineer and consultant. Built with Next.js and exported as a static site for GitHub Pages.
+
+Live address: https://merngo.github.io/saman-jinadasa/
+
+## Edit the site
+
+- **All text, contact details and projects:** `content/site.ts`
+- **Projects:** the four in `content/site.ts` are samples. Replace each with a real one and set `sample` to `false` to remove its label.
+- **Photos:** `assets/portrait.jpg` (square) and `assets/music-portrait.jpg` (4:5)
+- **Design:** `app/globals.css`
+
+## Run it on your computer
+
+Needs Node.js 20.9 or newer.
 
 ```
-index.html    page content
-style.css     design
-script.js     menu, filters, music corner, contact form (settings at the top)
-assets/       portrait, project images, music photo, favicon, sharing image
+npm install
+npm run dev
 ```
 
-To preview it, open `index.html` in a browser.
+Then open http://localhost:3000.
 
-## Before going live
+## Publish
 
-1. **Contact details.** Email, WhatsApp number and location are set at the top of `script.js`. If they change, update `index.html` too, which covers visitors without JavaScript. The form has no server: it opens the visitor's WhatsApp or email app with the inquiry written, and they press send.
-2. **Photos (optional).** The current ones come from small originals. To swap in better ones, keep the same file names:
-   - `assets/portrait.jpg` (square, shown as a circle, ideally 1000 x 1000 or larger)
-   - `assets/music-portrait.jpg` (4:5)
-3. **Sample projects.** Search `index.html` for `[Project Title]` and fill in or delete the three sample cards.
-4. **Timeline.** Check that each role sits in the right era.
+Pushing to `main` builds and publishes the site (`.github/workflows/deploy.yml`). In **Settings > Pages**, **Source** must be set to **GitHub Actions**.
 
-## Deploy to GitHub Pages
-
-1. Commit the files and push them to the `main` branch.
-2. On GitHub, open the repository's **Settings**, then **Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Choose the `main` branch and the `/ (root)` folder, then **Save**.
-5. After a minute or two the site is at `https://merngo.github.io/saman-jinadasa/`.
-
-GitHub Pages on a private repository needs a paid GitHub plan. On the free plan the repository must be public.
-
-## Custom domain (optional)
-
-Enter the domain under **Settings > Pages > Custom domain** and add the DNS records GitHub shows. GitHub then creates the `CNAME` file for you. Afterwards, replace `https://merngo.github.io/saman-jinadasa/` in the `<head>` of `index.html` with the new address so that link previews keep working.
+For a custom domain, set it in **Settings > Pages**, change `basePath` in `next.config.ts` to an empty string and update `siteUrl` in `content/site.ts`.
